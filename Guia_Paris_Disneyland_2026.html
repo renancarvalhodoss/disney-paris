@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paris &amp; Disneyland — Nossa viagem em família</title>
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14213d; --navy2:#22345f; --navy3:#3a4f85;
+  --beige:#f3ead9; --cream:#fbf8f2; --paper:#ffffff;
+  --gold:#c9a45c; --gold2:#ead7a8;
+  --ink:#222a3a; --muted:#697189; --line:#e7dfcf;
+  --rose:#f7dfe2; --sky:#dce9f5; --mint:#dcecdf; --lilac:#e8e0f3; --peach:#fbe7d3;
+  --r:20px; --shadow:0 10px 30px rgba(20,33,61,.12);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.55;font-size:16px}
+img{max-width:100%}
+a{color:var(--navy3)}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);line-height:1.15;margin:0}
+h4{margin:6px 0 4px;font-size:1.02rem;color:var(--navy)}
+p{margin:0 0 8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+section[id]{scroll-margin-top:66px}
+
+/* ---------- imagens com ilustração de reserva ---------- */
+.ph{position:relative;overflow:hidden;background:#cfd8e6}
+.ph .scene,.ph img{position:absolute;inset:0;width:100%;height:100%}
+.ph .scene svg{width:100%;height:100%;display:block}
+.ph img{object-fit:cover;opacity:0;transition:opacity .7s ease}
+.ph img.ok{opacity:1}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:min(82vh,660px);color:#fff;display:flex;align-items:flex-end}
+.hero .ph{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,33,61,.15) 0%,rgba(20,33,61,.35) 45%,rgba(20,33,61,.9) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto;padding:90px 18px 74px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.hero h1{color:#fff;font-size:clamp(2.1rem,6.4vw,4.2rem);margin:12px 0 10px;text-shadow:0 3px 24px rgba(0,0,0,.4)}
+.hero h1 em{color:var(--gold2);font-style:italic;font-weight:500}
+.hero .dates{font-size:clamp(1.05rem,3vw,1.4rem);font-family:var(--serif);color:#fff}
+.hero .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:99px;font-size:.88rem}
+.pill.gold{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:60;background:rgba(20,33,61,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
+.nav-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{display:block;white-space:nowrap;color:#dfe6f5;text-decoration:none;font-size:.88rem;font-weight:500;padding:8px 13px;border-radius:99px}
+.nav li a:hover{background:rgba(255,255,255,.1)}
+.nav li a.on{background:var(--gold);color:var(--navy);font-weight:700}
+.nav .tools{display:flex;gap:6px;flex:none}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:.85rem;padding:9px 14px;border-radius:99px;background:var(--gold);color:var(--navy)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.btn:active{transform:scale(.97)}
+
+/* ---------- Seções ---------- */
+.sec{padding:52px 0 8px}
+.sec-head{margin-bottom:22px}
+.eyebrow{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+.sec-head h2{font-size:clamp(1.7rem,4.5vw,2.5rem)}
+.sec-head p{color:var(--muted);max-width:720px;margin-top:8px}
+
+/* visão geral */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-46px;position:relative;z-index:5}
+.gcard{background:var(--paper);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--gold)}
+.gcard .ic{font-size:1.6rem}
+.gcard h3{font-size:1.05rem;margin:6px 0 8px}
+.gcard p{font-size:.9rem;color:var(--muted);margin:0 0 4px}
+.gcard b{color:var(--ink)}
+.gcard a{font-size:.85rem;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px;background:var(--beige);padding:14px 16px;border-radius:var(--r);font-size:.88rem}
+.legend strong{margin-right:6px}
+
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;letter-spacing:.02em;display:inline-block}
+.tag.free{background:var(--mint);color:#245b3a}
+.tag.out{background:var(--lilac);color:#493a78}
+.tag.paid{background:var(--peach);color:#8a4b12}
+.tag.est{background:var(--sky);color:#25507c}
+.tag.check{background:var(--rose);color:#8b2d3c}
+.tag.ok{background:#d6ead9;color:#1f5a35}
+
+/* ---------- DIAS ---------- */
+.day{background:var(--paper);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;margin:0 0 34px}
+.bn{position:relative;min-height:260px;color:#fff;display:flex;align-items:flex-end}
+.bn .ph{position:absolute;inset:0}
+.bn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,33,61,0) 20%,rgba(20,33,61,.88) 100%)}
+.bn-in{position:relative;z-index:2;width:100%;padding:70px 22px 20px;display:flex;justify-content:space-between;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.daynum{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:.78rem;letter-spacing:.14em;padding:4px 12px;border-radius:99px;text-transform:uppercase}
+.bn h3{color:#fff;font-size:clamp(1.4rem,4.2vw,2.2rem);margin:10px 0 4px}
+.bn .sub{color:#e9edf8;font-size:.95rem;max-width:560px}
+.toggle{appearance:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font:inherit;font-weight:600;font-size:.88rem;padding:9px 16px;border-radius:99px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.toggle::after{content:" ▾"}
+.day:not(.collapsed) .toggle::after{content:" ▴"}
+.day.collapsed .day-body{display:none}
+.day-body{padding:22px 18px 8px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+.gallery figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.gallery .ph{position:absolute;inset:0}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 9px;color:#fff;font-size:.82rem;font-weight:500;background:linear-gradient(180deg,transparent,rgba(20,33,61,.82));z-index:2}
+
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:19px;top:10px;bottom:20px;width:2px;background:linear-gradient(var(--gold),var(--gold2))}
+.tl{position:relative;padding-left:58px;margin:0 0 16px}
+.tl .dot{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 0 0 4px var(--paper)}
+.tl .card{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:13px 16px}
+.tl-time{display:inline-block;font-weight:700;font-size:.76rem;letter-spacing:.05em;background:var(--gold2);color:var(--navy);padding:2px 11px;border-radius:99px}
+.tl .card p{font-size:.94rem;color:#3b4357}
+.steps{margin:6px 0 4px;padding:0;list-style:none;font-size:.92rem}
+.steps li{padding:5px 0 5px 4px;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:0}
+.stops{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:8px}
+.stops li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.stops strong{display:block;color:var(--navy)}
+.stops span.d{font-size:.88rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-s{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.82rem;font-weight:600;padding:7px 13px;border-radius:99px;background:var(--navy);color:#fff}
+.btn-s:hover{background:var(--navy3)}
+.btn-s.alt{background:var(--beige);color:var(--navy)}
+
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 14px}
+.tip{border-radius:18px;padding:16px 18px;font-size:.92rem}
+.tip h4{display:flex;gap:8px;align-items:center;margin:0 0 6px}
+.tip.important{background:var(--navy);color:#e9edf8;border:2px solid var(--gold)}
+.tip.important h4{color:var(--gold2)}
+.tip.save{background:var(--mint);color:#1f4a31}
+.tip.save h4{color:#1f4a31}
+.tip.info{background:var(--sky);color:#1f3f66}
+.tip.info h4{color:#1f3f66}
+
+.birthday{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 20px;margin:0 0 24px;background:linear-gradient(135deg,#fde4e8 0%,#fbeccf 55%,#e9e1f6 100%);border:2px solid var(--gold)}
+.birthday::before{content:"🎈 🎉 🎂 🎈 🎉 🎁";position:absolute;right:12px;top:8px;font-size:1.3rem;opacity:.85;letter-spacing:6px}
+.birthday h3{font-size:clamp(1.4rem,4vw,2rem)}
+.birthday ul{margin:10px 0 0;padding-left:20px;font-size:.94rem}
+.birthday li{margin:3px 0}
+
+/* ---------- Transporte ---------- */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);border-top:4px solid var(--navy)}
+.tcard.kid{border-top-color:var(--gold)}
+.tcard.warn{border-top-color:#c26a77}
+.tcard h3{font-size:1.15rem;margin:4px 0 10px}
+.tcard ul{padding-left:18px;margin:8px 0;font-size:.92rem}
+.tcard li{margin:4px 0}
+.big{font-family:var(--serif);font-size:1.9rem;color:var(--navy);font-weight:700}
+.rt-wrap{margin-top:22px;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.rt-wrap h3{padding:18px 20px 0;font-size:1.2rem}
+table.rt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+.rt th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:600;font-size:.8rem;letter-spacing:.03em}
+.rt td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.rt tr:nth-child(even) td{background:#fcfaf5}
+.badge-line{display:inline-block;background:var(--gold2);color:var(--navy);border-radius:8px;padding:1px 8px;font-weight:700;font-size:.8rem}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+/* ---------- Mapas ---------- */
+.maps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.maps a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;box-shadow:0 4px 14px rgba(20,33,61,.06)}
+.maps a:hover{border-color:var(--gold);transform:translateY(-1px)}
+.maps .mi{font-size:1.5rem}
+.maps b{display:block;font-size:.95rem;color:var(--navy)}
+.maps small{color:var(--muted)}
+
+/* ---------- Orçamento ---------- */
+.box{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+.b-head,.b-row{display:grid;grid-template-columns:1.7fr 140px 125px 140px 34px;gap:10px;align-items:center}
+.b-head{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;padding:0 0 8px;border-bottom:2px solid var(--line)}
+.b-row{padding:12px 0;border-bottom:1px dashed var(--line)}
+.b-row .nm{font-weight:600;color:var(--navy)}
+.b-row .nt{display:block;font-weight:400;font-size:.78rem;color:var(--muted);margin-top:2px}
+.b-row input,.b-row select{font:inherit;font-size:.92rem;border:1px solid #d5cdbb;background:#fff;border-radius:10px;padding:8px 10px;width:100%;color:var(--ink)}
+.b-row input:focus,.b-row select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.amt{position:relative}
+.amt span{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem}
+.amt input{padding-left:24px;text-align:right}
+.del{border:0;background:transparent;font-size:1.1rem;cursor:pointer;color:#a14a57}
+.sums{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+.sum{border-radius:16px;padding:14px;background:var(--cream);border:1px solid var(--line)}
+.sum small{display:block;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.sum b{font-family:var(--serif);font-size:1.45rem;color:var(--navy)}
+.sum.total{background:var(--navy);border-color:var(--navy)}
+.sum.total small{color:var(--gold2)}
+.sum.total b{color:#fff}
+.sum.paid{background:var(--mint)}
+.sum.todo{background:var(--sky)}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#eee;margin-top:16px}
+.bar i{display:block;height:100%;transition:width .4s}
+.bar .p{background:#5fa77a}.bar .c{background:var(--navy3)}.bar .e{background:var(--gold)}
+.bar-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--muted);margin-top:8px}
+.bar-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.b-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.soft{background:var(--beige);color:var(--navy)}
+.warnline{margin-top:12px;font-size:.86rem;color:#8b2d3c}
+
+/* ---------- Checklist ---------- */
+.prog{background:var(--navy);color:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);position:sticky;top:60px;z-index:20}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prog b{font-family:var(--serif);font-size:2rem;color:var(--gold2)}
+.prog-bar{height:14px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:10px}
+.prog-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#f2dc9d);border-radius:99px;transition:width .35s}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.ccard{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px}
+.ccard h3{font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.ccard h3 small{font-family:var(--sans);font-size:.74rem;color:var(--muted);font-weight:600}
+.ck{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer;font-size:.95rem;-webkit-tap-highlight-color:transparent}
+.ck:last-child{border-bottom:0}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--gold);border-radius:8px;display:grid;place-items:center;cursor:pointer;background:#fff;margin:0}
+.ck input:checked{background:var(--navy);border-color:var(--navy)}
+.ck input:checked::after{content:"✓";color:#fff;font-size:15px;font-weight:700}
+.ck input:checked + span{text-decoration:line-through;color:var(--muted)}
+
+footer{margin-top:60px;background:var(--navy);color:#cfd7ea;padding:36px 0 46px;font-size:.88rem}
+footer h3{color:#fff;font-size:1.2rem;margin-bottom:10px}
+footer a{color:var(--gold2)}
+footer ul{padding-left:18px;margin:8px 0 16px}
+.noscript{background:#8b2d3c;color:#fff;padding:14px;text-align:center}
+
+/* ---------- Responsivo ---------- */
+@media(max-width:900px){
+  .glance{grid-template-columns:repeat(2,1fr)}
+  .cards3{grid-template-columns:1fr}
+  .maps{grid-template-columns:repeat(2,1fr)}
+  .sums{grid-template-columns:repeat(2,1fr)}
+  .sum.total{grid-column:1/-1}
+  .checks{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  body{font-size:15.5px}
+  .hero{min-height:560px}
+  .hero-in{padding:80px 16px 70px}
+  .glance{grid-template-columns:1fr;margin-top:-40px}
+  .maps{grid-template-columns:1fr}
+  .tips{grid-template-columns:1fr}
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-left:-4px;margin-right:-4px;padding:0 4px 6px}
+  .gallery figure{flex:0 0 78%;scroll-snap-align:center}
+  .bn{min-height:230px}
+  .bn-in{padding:60px 16px 16px}
+  .day-body{padding:18px 12px 4px}
+  .tl{padding-left:50px}
+  .tl .dot{width:36px;height:36px;font-size:16px}
+  .timeline::before{left:17px}
+  .nav .tools .btn.ghost{display:none}
+  .b-head{display:none}
+  .b-row{grid-template-columns:1fr 1fr;gap:8px}
+  .b-row .nm{grid-column:1/-1}
+  .b-row .del{grid-column:2;justify-self:end;margin-top:-6px}
+  .b-row .amt{grid-column:1/-1}
+  table.rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}
+  .rt thead{display:none}
+  .rt tr{padding:12px 14px;border-bottom:8px solid var(--cream)}
+  .rt td{border:0 !important;padding:3px 0;background:transparent !important}
+  .rt td::before{content:attr(data-l);display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  .prog{top:56px;padding:14px 16px}
+  .prog b{font-size:1.5rem}
+}
+
+/* ---------- Impressão / PDF ---------- */
+@media print{
+  @page{margin:11mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nav,.toggle,.b-actions,.btn,.del,.prog{display:none !important}
+  .prog.print-ok{display:block !important;position:static}
+  .hero{min-height:300px}
+  .hero-in{padding:40px 18px 40px}
+  .glance{margin-top:-26px}
+  .sec{padding-top:26px}
+  .day{box-shadow:none;border:1px solid var(--line);break-inside:auto;margin-bottom:20px}
+  .day.collapsed .day-body{display:block !important}
+  .bn{min-height:170px}
+  .bn-in{padding-top:40px}
+  .tl,.tip,.birthday,.tcard,.ccard,.stops li,.sum,.gcard,.maps a,.b-row{break-inside:avoid}
+  .day{page-break-before:auto}
+  .gallery{display:grid !important;grid-template-columns:repeat(3,1fr);overflow:visible}
+  .gallery figure{flex:none}
+  .tl .card,.box,.tcard,.gcard{box-shadow:none}
+  .gallery figure{aspect-ratio:4/3}
+  .checks{grid-template-columns:repeat(2,1fr)}
+  table.rt{display:table !important;width:100%}
+  .rt thead{display:table-header-group !important}
+  .rt tbody{display:table-row-group !important}
+  .rt tr{display:table-row !important;padding:0}
+  .rt td{display:table-cell !important;width:auto}
+  .rt td::before{display:none}
+  .b-head{display:grid !important}
+  .b-row{grid-template-columns:1.7fr 140px 125px 140px !important}
+  .b-row .del{display:none !important}
+  .b-row .amt,.b-row .nm{grid-column:auto !important}
+  a{text-decoration:none;color:inherit}
+}
+</style>
+</head>
+<body>
+<noscript><div class="noscript">Este guia precisa de JavaScript ativo para exibir o roteiro, o orçamento e o checklist. Abra no Google Chrome.</div></noscript>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <div id="heroPh"></div>
+  <div class="hero-in">
+    <div class="kicker">✦ Guia de viagem · Família</div>
+    <h1>Paris &amp; Disneyland<br><em>Nossa viagem em família</em></h1>
+    <div class="dates">01 a 05 de dezembro de 2026</div>
+    <div class="pills">
+      <span class="pill">👨‍👩‍👧 Casal + filha (3 → 4 anos)</span>
+      <span class="pill">✈️ Alicante ⇄ Paris-Orly</span>
+      <span class="pill">🏰 2 dias de parques</span>
+      <span class="pill gold" id="countdown">✨ Boa viagem!</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" aria-label="Navegação do guia">
+  <div class="nav-in">
+    <ul id="navList"></ul>
+    <div class="tools">
+      <button class="btn ghost" id="btnAll" type="button">Expandir tudo</button>
+      <button class="btn" id="btnPrint" type="button">🖨️ Imprimir / PDF</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- ================= VISÃO GERAL ================= -->
+<section id="visao" class="wrap">
+  <div class="glance">
+    <div class="gcard">
+      <div class="ic">✈️</div><h3>Voos</h3>
+      <p><b>Ida · 01/12</b><br>Alicante 11:30 → Paris Orly 13:50</p>
+      <p><b>Volta · 05/12</b><br>Paris Orly 17:20 → Alicante 19:25</p>
+    </div>
+    <div class="gcard">
+      <div class="ic">🏨</div><h3>Hotel</h3>
+      <p><b>ibis budget Marne La Vallée Noisy Le Grand</b></p>
+      <p>Check-in ~16:00 (01/12) · Check-out até 12:00 (05/12)</p>
+      <p><span class="tag ok">Já pago</span></p>
+      <a href="#" data-map="hotel" target="_blank" rel="noopener">📍 Abrir no mapa</a>
+    </div>
+    <div class="gcard">
+      <div class="ic">🏰</div><h3>Parques</h3>
+      <p><b>02/12</b> · Disneyland Park</p>
+      <p><b>03/12</b> · Disney Adventure World <small>(antes: Walt Disney Studios Park)</small></p>
+      <p><span class="tag ok">Ingressos já comprados</span></p>
+    </div>
+    <div class="gcard">
+      <div class="ic">🚇</div><h3>Transporte</h3>
+      <p><b>RER A</b> a partir de Noisy-le-Grand–Mont d'Est</p>
+      <p>Navigo Semaine zonas 1–5 para os adultos · criança: ver regras</p>
+      <a href="#transporte">Ver bilhetes e rotas →</a>
+    </div>
+  </div>
+
+  <div class="legend" aria-label="Legenda das etiquetas">
+    <strong>Legenda:</strong>
+    <span class="tag free">Grátis</span>
+    <span class="tag out">Só por fora</span>
+    <span class="tag paid">Pago / opcional</span>
+    <span class="tag est">Estimativa</span>
+    <span class="tag check">Confirmar</span>
+    <span class="tag ok">Confirmado / coberto</span>
+  </div>
+</section>
+
+<!-- ================= ROTEIRO ================= -->
+<section id="roteiro" class="sec wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Dia a dia</div>
+    <h2>O roteiro da viagem</h2>
+    <p>Toque em <b>Ver detalhes</b> em cada dia para abrir o roteiro. Horários de deslocamento são estimativas; horários de parques, desfiles e espetáculos mudam por dia — confirme no aplicativo oficial.</p>
+  </div>
+  <div id="days"></div>
+</section>
+
+<!-- ================= TRANSPORTE ================= -->
+<section id="transporte" class="sec wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Bilhetes e rotas</div>
+    <h2>Transporte em Paris e Disneyland</h2>
+    <p>Valores e regras abaixo foram conferidos nas páginas oficiais da Île-de-France Mobilités (IDFM) e da RATP em novembro de 2026. Antes de comprar, confirme no aplicativo.</p>
+  </div>
+
+  <div class="cards3">
+    <div class="tcard">
+      <div class="ic" style="font-size:1.6rem">🎫</div>
+      <h3>Navigo Semaine · zonas 1–5</h3>
+      <div class="big">€ 32,40 <small style="font-size:.9rem;font-family:var(--sans);color:var(--muted)">por adulto</small></div>
+      <p><b>Total para 2 adultos: € 64,80</b> <span class="tag ok">Tarifa 2026 confirmada</span></p>
+      <ul>
+        <li>Validade: <b>segunda 00:00 até domingo 23:59</b> — nesta viagem, de <b>30/11 a 06/12/2026</b>.</li>
+        <li><b>Não vale 7 dias a contar da compra</b>: vale a semana-calendário.</li>
+        <li>Cobre metrô, RER e a <b>linha 14 até o Aéroport d'Orly</b>.</li>
+        <li><b>Não inclui o Orlyval</b> (trem automático à parte; não é necessário no nosso trajeto).</li>
+        <li>Pode ser comprado desde a sexta anterior até a quinta da semana de validade. Cada adulto precisa do seu próprio passe/celular compatível.</li>
+      </ul>
+    </div>
+    <div class="tcard kid">
+      <div class="ic" style="font-size:1.6rem">🧒</div>
+      <h3>Criança: 3 → 4 anos</h3>
+      <ul>
+        <li><b>Menores de 4 anos viajam grátis</b> em toda a rede francilienne, sem bilhete e <b>sem ocupar assento</b> (em lotação, no colo do adulto).</li>
+        <li><b>01, 02 e 03/12:</b> ela tem 3 anos → gratuito.</li>
+        <li><b>04/12 e 05/12:</b> ela já tem 4 anos → entra na faixa de <b>tarifa reduzida (50%)</b> para crianças de 4 a menos de 10 anos, em bilhetes/tickets.</li>
+        <li>O valor exato do bilhete reduzido e qual bilhete usar (incluindo o trajeto até Orly em 05/12) deve ser <b>confirmado no app/guichê</b>. As tabelas oficiais de 2026 citam o ticket "aeroportos" a € 14 (reduzido: € 7) — confirmar se se aplica.</li>
+        <li>📄 Leve um <b>documento que comprove a idade</b> (passaporte ou certidão).</li>
+      </ul>
+      <span class="tag check">Valor do bilhete infantil: a confirmar</span>
+    </div>
+    <div class="tcard warn">
+      <div class="ic" style="font-size:1.6rem">⚠️</div>
+      <h3>Dicas rápidas</h3>
+      <ul>
+        <li>Valide o Navigo/bilhete em <b>toda entrada</b> de metrô/RER.</li>
+        <li>O <b>RER A tem ramais</b>: confira o destino no painel. Para Disney: <b>Marne-la-Vallée–Chessy</b>. Para Paris: sentido oeste (Cergy / Poissy / Saint-Germain-en-Laye).</li>
+        <li>Com carrinho, procure elevadores; nem toda saída tem.</li>
+        <li>Baixe o app <b>Île-de-France Mobilités</b> e salve as rotas offline (prints).</li>
+        <li>Verifique obras/interrupções antes de sair (principalmente no RER A nos fins de semana).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rt-wrap">
+    <h3>🗺️ Tabela de deslocamentos</h3>
+    <table class="rt">
+      <thead><tr><th>Origem</th><th>Destino</th><th>Linha</th><th>Embarque</th><th>Desembarque</th><th>Observações</th></tr></thead>
+      <tbody id="rtBody"></tbody>
+    </table>
+  </div>
+
+  <div class="linkrow">
+    <a class="btn-s" href="https://www.iledefrance-mobilites.fr/" target="_blank" rel="noopener">🔗 Île-de-France Mobilités</a>
+    <a class="btn-s" href="https://www.ratp.fr/" target="_blank" rel="noopener">🔗 RATP</a>
+    <a class="btn-s alt" href="https://www.iledefrance-mobilites.fr/gratuite-pour-les-enfants-de-moins-de-4-ans" target="_blank" rel="noopener">Regra: menores de 4 anos</a>
+    <a class="btn-s alt" href="https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/forfait-navigo-semaine" target="_blank" rel="noopener">Navigo Semaine</a>
+    <a class="btn-s alt" href="https://www.disneylandparis.com/" target="_blank" rel="noopener">Disneyland Paris (oficial)</a>
+  </div>
+</section>
+
+<!-- ================= MAPAS ================= -->
+<section id="mapas" class="sec wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Locais</div>
+    <h2>Abrir no Google Maps</h2>
+    <p>Toque no local para abrir direto no aplicativo de mapas do celular.</p>
+  </div>
+  <div class="maps" id="mapGrid"></div>
+</section>
+
+<!-- ================= ORÇAMENTO ================= -->
+<section id="orcamento" class="sec wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Finanças da viagem</div>
+    <h2>Orçamento editável</h2>
+    <p>Altere qualquer valor e o total se recalcula na hora. Os dados ficam salvos neste navegador. Hotel e ingressos Disney já estão pagos — informe os valores se quiser ver o custo total da viagem.</p>
+  </div>
+  <div class="box">
+    <div class="b-head"><div>Categoria</div><div>Valor (€)</div><div>Situação</div><div>Certeza</div><div></div></div>
+    <div id="bRows"></div>
+    <div class="b-actions">
+      <button class="btn dark" id="bAdd" type="button">＋ Adicionar gasto</button>
+      <button class="btn soft" id="bReset" type="button">↺ Restaurar valores iniciais</button>
+    </div>
+    <div class="sums">
+      <div class="sum paid"><small>Já pago</small><b id="sPaid">€ 0,00</b></div>
+      <div class="sum todo"><small>Ainda a gastar</small><b id="sTodo">€ 0,00</b></div>
+      <div class="sum"><small>↳ Confirmado</small><b id="sConf">€ 0,00</b></div>
+      <div class="sum"><small>↳ Estimado / a confirmar</small><b id="sEst">€ 0,00</b></div>
+      <div class="sum total"><small>Total geral</small><b id="sTotal">€ 0,00</b></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i class="p" id="bp"></i><i class="c" id="bc"></i><i class="e" id="be"></i></div>
+    <div class="bar-leg"><span><i style="background:#5fa77a"></i>Já pago</span><span><i style="background:var(--navy3)"></i>A gastar · confirmado</span><span><i style="background:var(--gold)"></i>A gastar · estimado / a confirmar</span></div>
+    <div class="warnline" id="bWarn"></div>
+  </div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section id="checklist" class="sec wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Antes de sair</div>
+    <h2>Checklist da viagem</h2>
+    <p>Marque o que já está pronto. O progresso é salvo automaticamente neste navegador.</p>
+  </div>
+  <div class="prog" id="prog">
+    <div class="prog-top"><div><b id="pPct">0%</b> <span id="pTxt">concluído</span></div><button class="btn" id="ckReset" type="button" style="background:rgba(255,255,255,.18);color:#fff">Limpar marcações</button></div>
+    <div class="prog-bar"><i id="pBar"></i></div>
+  </div>
+  <div class="checks" id="checks"></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>Fontes e avisos</h3>
+    <p><b>Importante:</b> este guia usa estimativas onde indicado. Horários de parques, desfiles, espetáculos, mercados de Natal, valores de bilhetes infantis e atrações pagas devem ser confirmados nas fontes oficiais perto da data da viagem.</p>
+    <ul>
+      <li><a href="https://www.iledefrance-mobilites.fr/tarifs-titre-de-transport-en-commun-2026" target="_blank" rel="noopener">IDFM — Tarifas 2026</a> · <a href="https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/forfait-navigo-semaine" target="_blank" rel="noopener">Navigo Semaine</a></li>
+      <li><a href="https://www.iledefrance-mobilites.fr/gratuite-pour-les-enfants-de-moins-de-4-ans" target="_blank" rel="noopener">IDFM — Gratuidade para menores de 4 anos</a> · <a href="https://www.ratp.fr/titres-et-tarifs/reductions-pour-les-enfants" target="_blank" rel="noopener">RATP — Reduções para crianças</a></li>
+      <li><a href="https://www.paris.fr/evenements/edition-2026-de-la-magie-de-noel-des-tuileries-127134" target="_blank" rel="noopener">Paris.fr — Magie de Noël des Tuileries 2026</a></li>
+      <li><a href="https://www.disneylandparis.com/" target="_blank" rel="noopener">Disneyland Paris — site oficial</a> · <a href="https://en.wikipedia.org/wiki/Disney_Adventure_World" target="_blank" rel="noopener">Disney Adventure World (antigo Walt Disney Studios Park)</a></li>
+    </ul>
+    <p>Fotografias de referência: Wikimedia Commons e Unsplash. Se alguma imagem não carregar, o guia mostra uma ilustração no lugar.</p>
+    <p>Bom passeio! 🥐🗼🏰</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ============ Mapas ============ */
+var gm=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
+var gdir=function(o,d){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode=transit'};
+var PLACES={
+  hotel:{n:'Hotel ibis budget Marne La Vallée Noisy Le Grand',s:"9 Rue de l'Université, Noisy-le-Grand",q:"ibis budget Marne La Vallée Noisy Le Grand, 9 Rue de l'Université, 93160 Noisy-le-Grand, France",i:'🏨'},
+  station:{n:"Estação Noisy-le-Grand–Mont d'Est",s:'RER A',q:"Noisy-le-Grand - Mont d'Est RER A, France",i:'🚉'},
+  disney:{n:'Disneyland Paris',s:'Estação Marne-la-Vallée–Chessy · parques',q:'Disneyland Paris, Chessy, France',i:'🏰'},
+  notre:{n:'Notre-Dame de Paris',s:'Île de la Cité',q:'Cathédrale Notre-Dame de Paris',i:'⛪'},
+  louvre:{n:'Museu do Louvre',s:'Pirâmide e pátio',q:'Musée du Louvre, Paris',i:'🔺'},
+  trocadero:{n:'Trocadéro',s:'Vista da Torre Eiffel',q:'Place du Trocadéro, Paris',i:'📸'},
+  eiffel:{n:'Torre Eiffel',s:'Champ de Mars',q:'Tour Eiffel, Paris',i:'🗼'},
+  arc:{n:'Arco do Triunfo',s:'Place Charles de Gaulle',q:'Arc de Triomphe, Paris',i:'🏛️'},
+  champs:{n:'Champs-Élysées',s:'Avenida',q:'Avenue des Champs-Élysées, Paris',i:'🛍️'},
+  tuileries:{n:'Jardim das Tulherias',s:'Mercado de Natal',q:'Jardin des Tuileries, Paris',i:'🎡'},
+  orly:{n:'Aeroporto de Orly',s:'Voo de volta',q:'Aéroport de Paris-Orly',i:'✈️'},
+  hdv:{n:'Hôtel de Ville',s:'Prefeitura de Paris',q:'Hôtel de Ville de Paris',i:'🏙️'},
+  concorde:{n:'Place de la Concorde',s:'Obelisco e fontes',q:'Place de la Concorde, Paris',i:'⛲'},
+  gdl:{n:'Gare de Lyon',s:'Baldeação metrô 14 ⇄ RER A',q:'Gare de Lyon, Paris',i:'🚆'}
+};
+var MAP_ORDER=['hotel','station','disney','notre','louvre','trocadero','eiffel','arc','champs','tuileries','orly','hdv','concorde','gdl'];
+function pl(k,label){return [label||('📍 '+PLACES[k].n),gm(PLACES[k].q)]}
+
+/* ============ Ilustrações de reserva (SVG) ============ */
+var uid=0;
+var STARS=[[30,28],[85,60],[140,18],[205,44],[262,24],[322,56],[372,30],[58,104],[345,102],[246,84],[18,70],[392,76]];
+function sky(c1,c2,stars){
+  var id='sk'+(++uid);
+  var s='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="400" height="240" fill="url(#'+id+')"/>';
+  if(stars){s+=STARS.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.4" fill="#fff" opacity=".8"/>'}).join('')}
+  return s;
+}
+function ground(c){return '<rect y="205" width="400" height="35" fill="'+c+'"/>'}
+function spark(x,y,s,c){return '<path d="M0,-6 L1.5,-1.5 L6,0 L1.5,1.5 L0,6 L-1.5,1.5 L-6,0 L-1.5,-1.5Z" transform="translate('+x+' '+y+') scale('+s+')" fill="'+(c||'#f6e3b4')+'"/>'}
+function tower(x,y,s,c){return '<g transform="translate('+x+' '+y+') scale('+s+')" fill="'+c+'"><polygon points="-40,0 -12,-60 -6,-100 -2,-150 0,-172 2,-150 6,-100 12,-60 40,0 24,0 0,-34 -24,0"/><rect x="-15" y="-64" width="30" height="5"/><rect x="-8" y="-104" width="16" height="4"/></g>'}
+function castle(x,y,s,c1,c2){return '<g transform="translate('+x+' '+y+') scale('+s+')"><g fill="'+c1+'"><rect x="-62" y="-36" width="124" height="36"/><rect x="-10" y="-90" width="20" height="90"/><rect x="-52" y="-62" width="14" height="62"/><rect x="38" y="-62" width="14" height="62"/><rect x="-30" y="-74" width="12" height="74"/><rect x="18" y="-74" width="12" height="74"/></g><g fill="'+c2+'"><polygon points="-12,-90 0,-128 12,-90"/><polygon points="-55,-62 -45,-90 -35,-62"/><polygon points="35,-62 45,-90 55,-62"/><polygon points="-33,-74 -24,-100 -15,-74"/><polygon points="15,-74 24,-100 33,-74"/></g><path d="M0,-128 L0,-142 L12,-138 L0,-134Z" fill="#ead7a8"/><path d="M-8,0 L-8,-14 A8,8 0 0 1 8,-14 L8,0Z" fill="'+c2+'"/></g>'}
+function arch(x,y,s,c){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path fill="'+c+'" d="M-48,0 L-48,-92 L48,-92 L48,0 L22,0 L22,-46 A22,22 0 0 0 -22,-46 L-22,0Z"/><rect x="-52" y="-100" width="104" height="10" fill="'+c+'"/></g>'}
+function pyramid(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><polygon points="-72,0 0,-84 72,0" fill="rgba(210,230,255,.35)" stroke="#ead7a8" stroke-width="2"/><g stroke="#ead7a8" stroke-width="1" opacity=".8"><line x1="0" y1="-84" x2="0" y2="0"/><line x1="-36" y1="-42" x2="36" y2="-42"/><line x1="-18" y1="-63" x2="-54" y2="0"/><line x1="18" y1="-63" x2="54" y2="0"/></g></g>'}
+function cathedral(x,y,s,c){return '<g transform="translate('+x+' '+y+') scale('+s+')"><g fill="'+c+'"><rect x="-44" y="-84" width="88" height="84"/><rect x="-44" y="-112" width="28" height="30"/><rect x="16" y="-112" width="28" height="30"/><polygon points="0,-84 -5,-84 0,-150 5,-84" transform="translate(58 0)"/></g><circle cy="-52" r="12" fill="none" stroke="#ead7a8" stroke-width="3"/><path d="M-6,0 L-6,-18 A6,6 0 0 1 6,-18 L6,0Z" fill="#ead7a8"/></g>'}
+function wheel(x,y,s,c){
+  var sp='',cab='',i,a,r=55;
+  for(i=0;i<8;i++){a=i*Math.PI/4;sp+='<line x1="0" y1="-62" x2="'+(Math.cos(a)*r).toFixed(1)+'" y2="'+(-62+Math.sin(a)*r).toFixed(1)+'"/>';cab+='<circle cx="'+(Math.cos(a)*r).toFixed(1)+'" cy="'+(-62+Math.sin(a)*r).toFixed(1)+'" r="4.5" fill="#ead7a8" stroke="none"/>'}
+  return '<g transform="translate('+x+' '+y+') scale('+s+')" stroke="'+c+'" stroke-width="2.5" fill="none"><circle cy="-62" r="55"/>'+sp+cab+'<line x1="0" y1="-62" x2="-30" y2="0"/><line x1="0" y1="-62" x2="30" y2="0"/></g>';
+}
+function plane(x,y,s){return '<g transform="translate('+x+' '+y+') rotate(-12) scale('+s+')" fill="#fff"><ellipse rx="46" ry="7"/><polygon points="-6,0 -26,-26 -16,-26 12,0"/><polygon points="-6,0 -26,26 -16,26 12,0"/><polygon points="-40,0 -48,-14 -40,-14 -28,0"/></g>'}
+function cloud(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')" fill="#fff" opacity=".85"><ellipse rx="26" ry="9"/><ellipse cx="-14" cy="-6" rx="14" ry="9"/><ellipse cx="10" cy="-8" rx="16" ry="10"/></g>'}
+function city(c){
+  var o='',i,x,w,h,j;
+  for(i=0;i<8;i++){x=i*52-10;w=50;h=70+((i*37)%40);o+='<rect x="'+x+'" y="'+(205-h)+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+    for(j=0;j<3;j++){o+='<rect x="'+(x+8)+'" y="'+(205-h+10+j*20)+'" width="6" height="9" fill="#ead7a8" opacity=".75"/><rect x="'+(x+24)+'" y="'+(205-h+10+j*20)+'" width="6" height="9" fill="#ead7a8" opacity=".75"/>'}}
+  return o;
+}
+var SCENES={
+  hero:function(){return sky('#14213d','#e8a9a8',1)+'<circle cx="330" cy="62" r="24" fill="#f6e3b4" opacity=".92"/>'+ground('#0d1730')+tower(128,206,1.2,'#0d1730')+castle(290,206,1.1,'#1d2c55','#2d4078')+spark(210,60,1.4)+spark(60,120,1)+spark(372,138,1.1)},
+  eiffel:function(){return sky('#1d2d59','#f0b7a6',1)+ground('#0e1932')+tower(200,206,1.25,'#0e1932')+spark(90,70,1.2)+spark(320,60,1)},
+  louvre:function(){return sky('#14213d','#46598f',1)+'<rect x="0" y="130" width="120" height="76" fill="#1c2b52"/><rect x="280" y="130" width="120" height="76" fill="#1c2b52"/>'+ground('#0e1932')+pyramid(200,206,1.45)+spark(70,60,1)+spark(340,50,1.2)},
+  notre:function(){return sky('#2a3d73','#f1cdb6',0)+'<rect y="196" width="400" height="44" fill="#2f5a86"/><path d="M0,208 q25,-8 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0" stroke="#7fa6cc" stroke-width="2" fill="none"/>'+cathedral(190,198,1.35,'#1a2849')+spark(330,60,1)},
+  arc:function(){return sky('#1f3262','#f3c6a6',0)+ground('#243153')+'<g stroke="#ead7a8" stroke-width="2" opacity=".6"><line x1="200" y1="205" x2="60" y2="240"/><line x1="200" y1="205" x2="340" y2="240"/></g>'+arch(200,206,1.5,'#1a2849')+spark(70,60,1)+spark(340,80,1.1)},
+  wheel:function(){return sky('#3a2a5e','#f2b8a2',1)+ground('#1d1a3a')+wheel(200,206,1.35,'#ead7a8')+'<g fill="#ead7a8"><circle cx="60" cy="190" r="3"/><circle cx="80" cy="186" r="3"/><circle cx="330" cy="190" r="3"/><circle cx="352" cy="186" r="3"/></g>'+spark(80,60,1.2)},
+  castle:function(){return sky('#7ea6d8','#f9dcd6',0)+'<g fill="#fff" opacity=".8"><ellipse cx="70" cy="60" rx="32" ry="10"/><ellipse cx="320" cy="48" rx="38" ry="11"/></g>'+ground('#7bb08a')+castle(200,208,1.6,'#f4e4ef','#c69fcf')+spark(60,110,1.3,'#fff')+spark(345,110,1.1,'#fff')+spark(120,40,1,'#fff')},
+  adventure:function(){return sky('#5c9bd1','#f8e1c4',0)+'<circle cx="320" cy="56" r="22" fill="#fbe6a8"/><polygon points="-20,205 90,100 170,205" fill="#6e8fbd"/><polygon points="120,205 250,86 400,205" fill="#5a7fb0"/><rect y="196" width="400" height="44" fill="#3a82b5"/><path d="M0,210 q25,-7 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0" stroke="#a9d2ea" stroke-width="2" fill="none"/>'+spark(70,60,1.3,'#fff')+spark(200,44,1,'#fff')},
+  plane:function(){return sky('#3c6ba8','#f5d7c0',0)+cloud(70,150,1.4)+cloud(320,70,1.2)+cloud(250,190,1)+plane(190,110,1.6)},
+  city:function(){return sky('#1f3262','#f2c4a8',1)+city('#1a2849')+ground('#0e1932')+spark(330,60,1)}
+};
+function scene(k){return '<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+(SCENES[k]||SCENES.city)()+'</svg>'}
+
+/* ============ Fotos de referência (Commons / Unsplash) ============ */
+var W=function(f){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=1600'};
+var U=function(id){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1600&q=70'};
+var IMG={
+  hero:[W('Tour Eiffel Wikimedia Commons.jpg'),U('1502602898657-3e91760cbb34')],
+  eiffel:[W('Tour Eiffel Wikimedia Commons.jpg'),U('1502602898657-3e91760cbb34'),W('Paris - Eiffelturm und Marsfeld2.jpg')],
+  eiffel2:[U('1431274172761-fca41d930114'),W('Paris - Eiffelturm und Marsfeld2.jpg'),W('Tour Eiffel Wikimedia Commons.jpg')],
+  louvre:[W('Louvre Museum Wikimedia Commons.jpg'),W('Louvre Pyramid.jpg')],
+  notre:[W('Notre-Dame de Paris, 4 October 2017.jpg'),W('Notre Dame de Paris 2013-07-24.jpg')],
+  arc:[W('Arc de Triomphe, Paris 21 October 2010.jpg'),W('Arc de Triomphe de l\'Étoile.jpg')],
+  tuileries:[W('Jardin des Tuileries, Paris.jpg'),W('Paris Tuileries Garden Facepalm statue.jpg')],
+  hdv:[W('Hôtel de Ville de Paris.jpg'),W('Paris Hotel de Ville.jpg')],
+  castle:[W('Sleeping Beauty Castle, Disneyland Paris.jpg'),W('Disneyland Paris Sleeping Beauty Castle.jpg')],
+  mainst:[W('Main Street USA, Disneyland Paris.jpg')],
+  park2:[W('Disney Adventure World.jpg'),W('Walt Disney Studios Park Paris.jpg')],
+  plane:[]
+};
+function ph(kind,key,alt,cls){
+  var srcs=(IMG[key]||[]).join(' ');
+  return '<div class="ph '+(cls||'')+'" data-srcs="'+esc(srcs)+'"><div class="scene">'+scene(kind)+'</div><img alt="'+esc(alt||'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>';
+}
+function initPh(root){
+  $$('.ph:not([data-init])',root).forEach(function(el){
+    el.setAttribute('data-init','1');
+    var list=(el.getAttribute('data-srcs')||'').split(' ').filter(Boolean);
+    var img=el.querySelector('img');
+    if(!img){return}
+    if(!list.length){img.remove();return}
+    var i=0;
+    img.addEventListener('load',function(){img.classList.add('ok')});
+    img.addEventListener('error',function(){i++;if(i<list.length){img.src=list[i]}else{img.remove()}});
+    img.src=list[0];
+  });
+}
+
+/* ============ Dados do roteiro ============ */
+var T=function(a){return (a&&a.length)?'<div class="tags">'+a.map(function(x){return '<span class="tag '+x[0]+'">'+esc(x[1])+'</span>'}).join('')+'</div>':''};
+var L=function(a){return (a&&a.length)?'<div class="links">'+a.map(function(x){return '<a class="btn-s'+(x[2]?' alt':'')+'" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>'}).join('')+'</div>':''};
+var HOTEL_TO_ORLY=gdir("Noisy-le-Grand - Mont d'Est RER A, France",'Aéroport de Paris-Orly');
+
+var DAYS=[
+{id:'dia1',n:1,date:'Terça-feira · 01/12',title:'Chegada e primeiro passeio por Paris',sub:'Orly → hotel → coração histórico de Paris à noite.',kind:'louvre',img:'louvre',
+ gal:[['notre','notre','Notre-Dame de Paris (exterior)'],['louvre','louvre','Museu do Louvre e a Pirâmide'],['city','hdv','Hôtel de Ville']],
+ items:[
+ {t:'13:50',ic:'✈️',h:'Chegada ao aeroporto de Orly',p:'Pouso previsto às 13:50. Paris e Alicante estão no mesmo fuso horário (CET): não é preciso acertar o relógio.',tags:[['check','Confirmar horário no cartão de embarque']],links:[pl('orly')]},
+ {t:'14:30–16:00',ic:'🚇',h:'Orly → hotel',p:'Cerca de 1h30 incluindo bagagem e baldeação (tempo estimado). Tenha o Navigo Semaine já carregado no celular antes de entrar no metrô.',
+  ul:['🚇 Metrô <b>linha 14</b>: Aéroport d\'Orly → Gare de Lyon','🚆 <b>RER A</b> direção <b>Marne-la-Vallée–Chessy</b>','📍 Descer em <b>Noisy-le-Grand–Mont d\'Est</b>','🚶 Caminhar até o hotel'],
+  tags:[['ok','Coberto pelo Navigo Semaine'],['est','Tempo estimado'],['free','Criança de 3 anos: grátis']],links:[['🧭 Rota Orly → hotel',gdir('Aéroport de Paris-Orly',PLACES.hotel.q)],pl('station')]},
+ {t:'16:00–17:00',ic:'🏨',h:'Check-in e descanso',p:'Check-in estimado às 16:00. Hora de recarregar as baterias, vestir roupas mais quentes e deixar o carrinho pronto para a noite.',tags:[['ok','Hotel já pago']],links:[pl('hotel')]},
+ {t:'17:00–18:00',ic:'🚆',h:'Hotel → centro de Paris',ul:['<b>RER A</b> sentido oeste (Cergy / Poissy / Saint-Germain-en-Laye) até <b>Châtelet–Les Halles</b>','Metrô <b>linha 1</b> até <b>Hôtel de Ville</b> (1 parada) ou caminhada de ~10–15 min'],p:'Confira sempre o painel: o RER A tem ramais diferentes.',tags:[['ok','Coberto pelo Navigo Semaine'],['est','Tempo estimado']],links:[['🧭 Rota hotel → Hôtel de Ville',gdir(PLACES.hotel.q,'Hôtel de Ville de Paris')]]},
+ {t:'18:00–20:00',ic:'🌉',h:'Passeio pelo coração histórico',p:'Sugestão de caminho: Hôtel de Ville → Pont d\'Arcole → Notre-Dame → margens do Sena → Louvre. Percurso plano, bom para o carrinho.',
+  stops:[
+   {n:'Hôtel de Ville',d:'Prefeitura de Paris, fachada iluminada.',tags:[['free','Grátis'],['out','Só por fora']]},
+   {n:'Notre-Dame de Paris',d:'Admire a fachada e a Île de la Cité.',tags:[['free','Exterior grátis'],['out','Só por fora'],['check','Interior: confirmar acesso/horário']]},
+   {n:'Margens do Rio Sena',d:'Passeio à beira d\'água e pontes.',tags:[['free','Grátis']]},
+   {n:'Museu do Louvre',d:'Fachada e pátio externos.',tags:[['free','Exterior grátis'],['out','Só por fora']]},
+   {n:'Pirâmide do Louvre iluminada',d:'Melhor à noite, no pátio Napoléon.',tags:[['free','Grátis'],['check','Confirmar iluminação']]}
+  ],
+  links:[pl('hdv'),pl('notre'),pl('louvre')]},
+ {t:'20:00–21:00',ic:'🍽️',h:'Jantar econômico e retorno ao hotel',p:'Opções em conta: boulangeries, crêperies, sanduíches, menu do dia em bistrôs ou lanche de supermercado. Volta: metrô linha 1 até Châtelet–Les Halles e RER A direção Marne-la-Vallée–Chessy até Noisy-le-Grand–Mont d\'Est.',tags:[['est','Valor da refeição: estimativa'],['check','Conferir horário do último RER no app']]}
+ ],
+ tips:[['important','⚠️ Escurece cedo','No início de dezembro o pôr do sol em Paris é por volta das 16h50 (aproximado). Leve roupa quente e capa de chuva para o carrinho.'],
+       ['save','💰 Dia econômico','Todos os pontos do passeio são gratuitos por fora. O único gasto previsto é a refeição.'],
+       ['info','🎄 Mercado de Natal de Notre-Dame','Uma fonte secundária indica o mercado no Square René Viviani de 26/11 a 27/12/2026. Confirme datas e horários antes de ir.']]},
+
+{id:'dia2',n:2,date:'Quarta-feira · 02/12',title:'Disneyland Park',sub:'Dia completo no primeiro parque: Main Street, Fantasyland e o castelo.',kind:'castle',img:'castle',
+ gal:[['castle','castle','Castelo da Bela Adormecida'],['castle','mainst','Main Street U.S.A.'],['castle','castle','Fantasyland']],
+ items:[
+ {t:'07:00',ic:'☕',h:'Café da manhã',p:'Um café reforçado: o dia é longo. Prepare a mochila com lanches, água e capa de chuva.'},
+ {t:'08:00',ic:'🚆',h:'Hotel → Disneyland Paris',ul:['<b>RER A</b>: Noisy-le-Grand–Mont d\'Est → <b>Marne-la-Vallée–Chessy</b> (fim da linha)','A estação fica ao lado da entrada dos parques'],p:'Cerca de 25–30 min de viagem (estimativa). Criança de 3 anos viaja grátis, sem ocupar assento.',tags:[['ok','Coberto pelo Navigo Semaine'],['free','Criança de 3 anos: grátis'],['est','Tempo estimado']],links:[['🧭 Rota até a Disney',gdir(PLACES.hotel.q,'Gare de Marne-la-Vallée - Chessy')],pl('disney')]},
+ {t:'Manhã',ic:'🎠',h:'Main Street U.S.A.',p:'Rua de entrada com lojinhas, doces e ótimos cenários para fotos. O Disneyland Railroad liga os pontos do parque (confirmar funcionamento no dia).',tags:[['check','Funcionamento: confirmar no app']]},
+ {t:'Manhã',ic:'🏰',h:'Fantasyland e Castelo da Bela Adormecida',ul:['👑 Fotos no castelo e visita ao interior e ao dragão (confirmar abertura)','🐘 Atrações infantis típicas: Dumbo, Carrossel de Lancelot, Xícaras do Chapeleiro Maluco, Peter Pan\'s Flight, it\'s a small world, Casey Jr.','📏 Altura mínima e regras de acompanhante: ver na placa de cada atração e no app'],tags:[['check','Atrações e alturas: confirmar no app oficial']],links:[['🏰 Disneyland Park',gm('Disneyland Park, Disneyland Paris'),1]]},
+ {t:'Meio-dia',ic:'🍽️',h:'Pausa para almoço',p:'Sugestão: almoçar fora do pico (antes das 12h ou depois das 13h30). Confira as regras do parque sobre alimentos trazidos de fora.',tags:[['est','Valor da refeição: estimativa'],['check','Regras de alimentos: confirmar']]},
+ {t:'Início da tarde',ic:'😴',h:'Descanso',p:'Uma criança de 3–4 anos costuma precisar de uma pausa: aproveite o carrinho, procure áreas calmas ou jardins, e faça um lanche.'},
+ {t:'Tarde',ic:'🌟',h:'Encontro com personagens',p:'Os pontos e horários dos encontros mudam durante o dia. Consulte o aplicativo oficial ao chegar.',tags:[['check','Horários: confirmar no app']]},
+ {t:'Fim da tarde',ic:'🎆',h:'Desfiles e espetáculos',p:'Horário de abertura, desfiles e espetáculos mudam por dia e por temporada; em dezembro pode haver programação especial de fim de ano. Confirme tudo no app oficial.',tags:[['check','Programação: confirmar no app']]},
+ {t:'Fim do dia',ic:'🚆',h:'Retorno ao hotel pelo RER A',p:'RER A sentido Paris (oeste) até Noisy-le-Grand–Mont d\'Est. Depois de espetáculos a saída costuma lotar: considere sair um pouco antes (sugestão).',tags:[['ok','Coberto pelo Navigo Semaine']]}
+ ],
+ tips:[['important','📱 App oficial','Baixe o aplicativo Disneyland Paris e confira os horários de abertura do dia antes de sair do hotel.'],
+       ['save','💰 Economia','Leve lanches e garrafa de água (veja o checklist) para reduzir gastos com comida e fazer pausas rápidas.']]},
+
+{id:'dia3',n:3,date:'Quinta-feira · 03/12',title:'Segundo parque Disney',sub:'Disney Adventure World (antigo Walt Disney Studios Park).',kind:'adventure',img:'park2',
+ gal:[['adventure','park2','Disney Adventure World'],['adventure','park2','Adventure Way'],['adventure','park2','Worlds of Pixar']],
+ items:[
+ {t:'07:00',ic:'☕',h:'Café da manhã',p:'Café reforçado e mochila pronta. Meça a altura da criança antes de sair: ajuda a escolher as atrações.'},
+ {t:'08:00',ic:'🚆',h:'Hotel → Disneyland Paris',ul:['<b>RER A</b> até <b>Marne-la-Vallée–Chessy</b>','Entrada do segundo parque ao lado da entrada do Disneyland Park'],tags:[['ok','Coberto pelo Navigo Semaine'],['free','Criança de 3 anos: grátis']],links:[['🧭 Rota até a Disney',gdir(PLACES.hotel.q,'Gare de Marne-la-Vallée - Chessy')],['🎬 Disney Adventure World',gm('Disney Adventure World, Disneyland Paris'),1]]},
+ {t:'Manhã',ic:'🎬',h:'Entrada: World Premiere',p:'O segundo parque era o Walt Disney Studios Park e, desde 29/03/2026, chama-se <b>Disney Adventure World</b>. Confirme no ingresso que o acesso é a este parque.',tags:[['check','Confirmar nome e validade do ingresso']]},
+ {t:'Manhã',ic:'🪄',h:'Adventure Way',p:'Nova alameda do parque, com jardins e vista para o lago. A atração Raiponce Tangled Spin foi anunciada para essa área: confirmar disponibilidade e altura mínima.',tags:[['check','Atração: confirmar no app']]},
+ {t:'Meio da manhã',ic:'❄️',h:'World of Frozen',p:'Nova área dedicada a Frozen: segundo a Disney, traz uma atração familiar, encontros com personagens e show diurno. Confirme horários no app.',tags:[['check','Horários e filas: confirmar no app']]},
+ {t:'Fim da manhã',ic:'🧸',h:'Worlds of Pixar',ul:['🤠 <b>Toy Story Playland</b>: área com atrações leves para pequenos (conferir altura)','🚗 <b>Cars Quatre Roues Rallye</b>','🐀 <b>Ratatouille: L\'Aventure</b>: verificar altura mínima e acompanhante'],tags:[['check','Alturas mínimas: confirmar no app e nas placas']]},
+ {t:'Meio-dia',ic:'🍽️',h:'Pausa para almoço',p:'Mesma estratégia do dia anterior: horário fora do pico e lanche à mão.',tags:[['est','Valor da refeição: estimativa']]},
+ {t:'Início da tarde',ic:'😴',h:'Descanso',p:'Pausa no carrinho ou em área tranquila antes da segunda metade do dia.'},
+ {t:'Tarde',ic:'📏',h:'Priorize atrações sem altura mínima',p:'Para uma criança de 3 anos (4 a partir de amanhã), dê preferência a atrações calmas ou sem restrição. O Avengers Campus tem atrações com exigências maiores: confirmar no app antes de entrar na fila.',tags:[['check','Restrições de altura: confirmar']]},
+ {t:'Fim do dia',ic:'🚆',h:'Retorno ao hotel',p:'RER A sentido Paris até Noisy-le-Grand–Mont d\'Est. Amanhã é o aniversário de 4 anos: durma cedo! 🎂',tags:[['ok','Coberto pelo Navigo Semaine']]}
+ ],
+ tips:[['important','🎟️ Ingresso do segundo parque','O guia usa o nome atual (Disney Adventure World). Confira no ingresso e no app se o acesso de 03/12 está ativo para este parque.'],
+       ['info','📍 Programação','Atrações, shows e novidades mudaram bastante em 2026. Confirme tudo no app oficial no dia.']]},
+
+{id:'dia4',n:4,date:'Sexta-feira · 04/12',title:'Paris clássica e aniversário de 4 anos',sub:'Trocadéro, Torre Eiffel, Arco do Triunfo, Champs-Élysées e Tulherias.',kind:'eiffel',img:'eiffel',
+ gal:[['eiffel','eiffel2','Torre Eiffel'],['arc','arc','Arco do Triunfo'],['wheel','tuileries','Jardim das Tulherias']],
+ extra:'<div class="birthday"><h3>🎂 Hoje ela faz 4 anos!</h3><p style="margin-top:6px">Um dia para guardar na memória. Ideias para tornar o aniversário especial:</p><ul><li>📸 Foto de aniversário no <b>Trocadéro</b>, com a Torre Eiffel ao fundo.</li><li>🧁 Um docinho ou mini bolo de uma pâtisserie com velinha (leve fósforo/isqueiro com cuidado ou use vela de LED).</li><li>🎡 Passeio no mercado de Natal das Tulherias — atrações pagas, valores não confirmados.</li><li>🎫 Lembrete: a partir de hoje ela já tem 4 anos e entra na <b>tarifa reduzida</b> do transporte.</li></ul></div>',
+ items:[
+ {t:'08:00',ic:'☕',h:'Café da manhã e saída',p:'Hoje é dia de bilhete infantil: a criança já tem 4 anos. Leve o documento com a data de nascimento.',tags:[['check','Bilhete infantil reduzido: confirmar valor no app']]},
+ {t:'09:30',ic:'📸',h:'Trocadéro',ul:['<b>RER A</b> sentido oeste até <b>Charles de Gaulle–Étoile</b>','Metrô <b>linha 6</b> (sentido Nation) até <b>Trocadéro</b> (2 paradas)'],p:'Melhor ponto para ver a Torre Eiffel por inteiro e fazer as fotos de aniversário.',tags:[['free','Grátis'],['ok','Adultos: Navigo Semaine']],links:[pl('trocadero'),['🧭 Rota até o Trocadéro',gdir(PLACES.hotel.q,'Place du Trocadéro, Paris')]]},
+ {t:'10:30–12:00',ic:'🗼',h:'Torre Eiffel e Champ de Mars',p:'Passeio externo pela base da torre e pelo parque Champ de Mars, com fotos. A subida é opcional e só faz sentido com ingresso reservado.',tags:[['free','Passeio externo grátis'],['paid','Subida: opcional, valores a confirmar no site oficial'],['out','Só por fora (plano base)']],links:[pl('eiffel'),['🔗 Site oficial da Torre',"https://www.toureiffel.paris/",1]]},
+ {t:'12:00–13:00',ic:'🥪',h:'Almoço econômico',p:'Sugestão: boulangerie, sanduíche ou piquenique simples em parque, evitando restaurantes junto à torre (costumam ser mais caros).',tags:[['est','Valor da refeição: estimativa']]},
+ {t:'13:30',ic:'🏛️',h:'Arco do Triunfo',p:'Visita externa e fotos. Para chegar ao arco use a passagem subterrânea (não atravesse a rotatória). Metrô linha 6 do Trocadéro até Charles de Gaulle–Étoile.',tags:[['free','Exterior grátis'],['out','Só por fora']],links:[pl('arc')]},
+ {t:'14:15',ic:'🛍️',h:'Champs-Élysées',p:'Caminhada parcial pela avenida, em descida suave rumo à Concorde. Há notícia de que o mercado de Natal dos Champs-Élysées volta em 2026: confirmar datas e local em fonte oficial.',tags:[['free','Passeio grátis'],['check','Mercado de Natal: confirmar']],links:[pl('champs')]},
+ {t:'15:15',ic:'⛲',h:'Place de la Concorde',p:'Obelisco, fontes e vista da avenida. Parada rápida para fotos.',tags:[['free','Grátis']],links:[pl('concorde')]},
+ {t:'15:30–17:00',ic:'🎡',h:'Jardim das Tulherias e mercado de Natal',p:'A "Magie de Noël des Tuileries" está programada de <b>14/11/2026 a 03/01/2027</b> (Paris.fr), ou seja, cobre a data da visita. A imprensa informa funcionamento diário das 11h às 23h30. A entrada no mercado é gratuita; as atrações são pagas.',tags:[['ok','Datas confirmadas (Paris.fr)'],['check','Horário: confirmar no site oficial'],['free','Entrada grátis'],['paid','Atrações pagas · valores não confirmados']],links:[pl('tuileries'),['🔗 Paris.fr',"https://www.paris.fr/evenements/edition-2026-de-la-magie-de-noel-des-tuileries-127134",1]]},
+ {t:'17:00–19:00',ic:'🍽️',h:'Jantar e retorno ao hotel',p:'Sugestão de volta: metrô linha 1 (estação Tuileries ou Concorde) até Charles de Gaulle–Étoile ou Châtelet–Les Halles, depois RER A direção Marne-la-Vallée–Chessy até Noisy-le-Grand–Mont d\'Est. Que tal um jantar de comemoração simples?',tags:[['est','Valor do jantar: estimativa'],['check','Conferir horário do último RER no app']]}
+ ],
+ tips:[['important','🎫 Transporte da criança','Em 04 e 05/12 ela tem 4 anos: use bilhete de tarifa reduzida (4 a menos de 10 anos). Valores no app/guichê.'],
+       ['save','💰 Economia','Passeios externos são grátis. Subir na torre, carrosséis e roda-gigante são extras opcionais: defina o limite no orçamento.']]},
+
+{id:'dia5',n:5,date:'Sábado · 05/12',title:'Despedida de Paris e volta a Alicante',sub:'Sem passeios: malas, check-out e voo às 17:20.',kind:'plane',img:'plane',
+ gal:[['plane','plane','Hora de voltar'],['eiffel','eiffel','Até a próxima, Paris'],['castle','castle','Memórias da Disney']],
+ items:[
+ {t:'08:00–10:30',ic:'🧳',h:'Café da manhã e organização das malas',p:'Hora de empacotar tudo com calma: serão apenas <b>3 mochilas e o carrinho</b>. Separe documentos e cartões de embarque na mochila de cima.',tags:[['check','Conferir regras do carrinho com a companhia aérea']]},
+ {t:'12:00',ic:'🔑',h:'Check-out do hotel',p:'Check-out até 12:00. Confira o quarto, tomadas e carregadores antes de sair.',tags:[['ok','Hotel já pago']],links:[pl('hotel')]},
+ {t:'12:00–13:00',ic:'🥐',h:'Almoço ou lanche simples',p:'Algo rápido e leve perto do hotel ou da estação, sem passeios turísticos hoje.',tags:[['est','Valor da refeição: estimativa']]},
+ {t:'13:00–14:15',ic:'🚇',h:'Hotel → Aeroporto de Orly',ul:['<b>RER A</b> sentido oeste: Noisy-le-Grand–Mont d\'Est → <b>Gare de Lyon</b>','Metrô <b>linha 14</b> → <b>Aéroport d\'Orly</b>'],p:'Adultos: Navigo Semaine (válido até domingo 06/12). Criança (4 anos): bilhete de tarifa reduzida — confirmar qual bilhete cobre o trajeto até o aeroporto.',tags:[['ok','Adultos: Navigo Semaine cobre a linha 14'],['check','Bilhete infantil: confirmar'],['est','Tempo estimado']],links:[['🧭 Rota hotel → Orly',HOTEL_TO_ORLY],pl('orly')]},
+ {t:'14:15–14:30',ic:'🛬',h:'Chegada prevista ao aeroporto',p:'Sobra bastante folga antes do voo para bagagem, filas e uma pausa com a criança.'},
+ {t:'17:20',ic:'✈️',h:'Voo Paris Orly → Alicante',p:'Embarque conforme o cartão de embarque.',tags:[['check','Confirmar horário e portão no aeroporto']]},
+ {t:'19:25',ic:'🏠',h:'Chegada prevista em Alicante',p:'Fim da viagem. Mesmo fuso horário de Paris.'}
+ ],
+ tips:[['important','📋 Último check','Passaportes/documentos, cartões de embarque, carregadores e itens da criança na mochila antes de sair do hotel.'],
+       ['info','🚫 Sem turismo hoje','O dia é só de deslocamento, para não correr risco com o voo.']]}
+];
+
+/* ============ Render dos dias ============ */
+function renderDay(d){
+  var items=d.items.map(function(it){
+    var stops=it.stops?'<ul class="stops">'+it.stops.map(function(s){return '<li><strong>'+s.n+'</strong><span class="d">'+s.d+'</span>'+T(s.tags)+'</li>'}).join('')+'</ul>':'';
+    var ul=it.ul?'<ul class="steps">'+it.ul.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'';
+    return '<li class="tl"><span class="dot" aria-hidden="true">'+it.ic+'</span><div class="card"><span class="tl-time">'+esc(it.t)+'</span><h4>'+it.h+'</h4>'+(it.p?'<p>'+it.p+'</p>':'')+ul+stops+T(it.tags)+L(it.links)+'</div></li>';
+  }).join('');
+  var gal=d.gal.map(function(g){return '<figure>'+ph(g[0],g[1],g[2])+'<figcaption>'+esc(g[2])+'</figcaption></figure>'}).join('');
+  var tips=(d.tips||[]).map(function(t){return '<div class="tip '+t[0]+'"><h4>'+t[1]+'</h4><p style="margin:0">'+t[2]+'</p></div>'}).join('');
+  var open=d.n===1;
+  return '<article class="day'+(open?'':' collapsed')+'" id="'+d.id+'">'+
+    '<div class="bn">'+ph(d.kind,d.img,d.title,'')+'<div class="bn-in"><div><span class="daynum">Dia '+d.n+' · '+esc(d.date)+'</span><h3>'+esc(d.title)+'</h3><div class="sub">'+esc(d.sub)+'</div></div><button class="toggle" type="button" aria-expanded="'+open+'" aria-controls="'+d.id+'-b">'+(open?'Recolher':'Ver detalhes')+'</button></div></div>'+
+    '<div class="day-body" id="'+d.id+'-b">'+(d.extra||'')+'<div class="gallery">'+gal+'</div><ol class="timeline">'+items+'</ol><div class="tips">'+tips+'</div></div></article>';
+}
+$('#days').innerHTML=DAYS.map(renderDay).join('');
+
+function setDay(el,open){
+  el.classList.toggle('collapsed',!open);
+  var b=$('.toggle',el);
+  if(b){b.setAttribute('aria-expanded',String(open));b.textContent=open?'Recolher':'Ver detalhes'}
+}
+$$('.day').forEach(function(el){
+  $('.toggle',el).addEventListener('click',function(){setDay(el,el.classList.contains('collapsed'))});
+});
+var allOpen=false;
+$('#btnAll').addEventListener('click',function(){
+  allOpen=!allOpen;
+  $$('.day').forEach(function(el){setDay(el,allOpen)});
+  this.textContent=allOpen?'Recolher tudo':'Expandir tudo';
+});
+
+/* ============ Navegação ============ */
+var NAV=[['inicio','Início'],['visao','Resumo'],['dia1','Dia 1'],['dia2','Dia 2'],['dia3','Dia 3'],['dia4','Dia 4'],['dia5','Dia 5'],['transporte','Transporte'],['mapas','Mapas'],['orcamento','Orçamento'],['checklist','Checklist']];
+$('#navList').innerHTML=NAV.map(function(n){return '<li><a href="#'+n[0]+'" data-t="'+n[0]+'">'+n[1]+'</a></li>'}).join('');
+$$('#navList a').forEach(function(a){
+  a.addEventListener('click',function(){
+    var t=a.getAttribute('data-t'),el=document.getElementById(t);
+    if(el&&el.classList.contains('day')){setDay(el,true)}
+  });
+});
+function setActive(id){
+  $$('#navList a').forEach(function(a){
+    var on=a.getAttribute('data-t')===id;
+    a.classList.toggle('on',on);
+    if(on){var ul=$('#navList');var l=a.offsetLeft-ul.clientWidth/2+a.clientWidth/2;try{ul.scrollTo({left:l,behavior:'smooth'})}catch(e){ul.scrollLeft=l}}
+  });
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){setActive(e.target.id)}});
+  },{rootMargin:'-35% 0px -55% 0px'});
+  NAV.forEach(function(n){var el=document.getElementById(n[0]);if(el){io.observe(el)}});
+}
+
+/* ============ Hero, mapas, countdown ============ */
+$('#heroPh').outerHTML=ph('hero','hero','Torre Eiffel e castelo de conto de fadas','');
+$$('a[data-map]').forEach(function(a){a.href=gm(PLACES[a.getAttribute('data-map')].q)});
+$('#mapGrid').innerHTML=MAP_ORDER.map(function(k){var p=PLACES[k];return '<a href="'+gm(p.q)+'" target="_blank" rel="noopener"><span class="mi">'+p.i+'</span><span><b>'+esc(p.n)+'</b><small>'+esc(p.s)+'</small></span></a>'}).join('');
+
+(function(){
+  var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),trip=new Date(2026,11,1);
+  var d=Math.round((trip-today)/86400000),el=$('#countdown');
+  if(d>1)el.textContent='✨ Faltam '+d+' dias';
+  else if(d===1)el.textContent='✨ É amanhã!';
+  else if(d===0)el.textContent='✨ A viagem começa hoje!';
+  else if(today<=new Date(2026,11,5))el.textContent='✨ Viagem em andamento';
+  else el.textContent='✨ Boa lembrança!';
+})();
+
+/* ============ Tabela de deslocamentos ============ */
+var ROUTES=[
+ ["Aeroporto de Orly","Gare de Lyon","Metrô <span class='badge-line'>14</span>","Aéroport d'Orly","Gare de Lyon","Dia 1 · coberto pelo Navigo (todas as zonas)"],
+ ["Gare de Lyon","Hotel (Noisy-le-Grand)","<span class='badge-line'>RER A</span> dir. Marne-la-Vallée–Chessy","Gare de Lyon (RER A)","Noisy-le-Grand–Mont d'Est","Dia 1 · confira o painel (ramais do RER A)"],
+ ["Hotel","Centro de Paris (Hôtel de Ville)","<span class='badge-line'>RER A</span> (oeste) + <span class='badge-line'>1</span>","Noisy-le-Grand–Mont d'Est","Châtelet–Les Halles → Hôtel de Ville","Dia 1 · ou ~10–15 min a pé desde Châtelet"],
+ ["Louvre","Hotel","<span class='badge-line'>1</span> + <span class='badge-line'>RER A</span> dir. Marne-la-Vallée–Chessy","Palais Royal–Musée du Louvre","Noisy-le-Grand–Mont d'Est (via Châtelet–Les Halles)","Dia 1 · confira o último trem no app"],
+ ["Hotel","Disneyland Paris","<span class='badge-line'>RER A</span> dir. Marne-la-Vallée–Chessy","Noisy-le-Grand–Mont d'Est","Marne-la-Vallée–Chessy","Dias 2 e 3 · fim da linha, ao lado dos parques"],
+ ["Disneyland Paris","Hotel","<span class='badge-line'>RER A</span> sentido Paris (oeste)","Marne-la-Vallée–Chessy","Noisy-le-Grand–Mont d'Est","Dias 2 e 3 · sai cheio após espetáculos"],
+ ["Hotel","Trocadéro","<span class='badge-line'>RER A</span> (oeste) + <span class='badge-line'>6</span> sentido Nation","Noisy-le-Grand–Mont d'Est → Charles de Gaulle–Étoile","Trocadéro","Dia 4 · a criança já tem 4 anos: bilhete reduzido"],
+ ["Trocadéro","Arco do Triunfo","Metrô <span class='badge-line'>6</span>","Trocadéro","Charles de Gaulle–Étoile","Dia 4 · use a passagem subterrânea para o arco"],
+ ["Tulherias / Concorde","Hotel","<span class='badge-line'>1</span> + <span class='badge-line'>RER A</span> dir. Marne-la-Vallée–Chessy","Tuileries ou Concorde","Noisy-le-Grand–Mont d'Est (via Étoile ou Châtelet)","Dia 4 · confira o último trem no app"],
+ ["Hotel","Aeroporto de Orly","<span class='badge-line'>RER A</span> (oeste) + <span class='badge-line'>14</span>","Noisy-le-Grand–Mont d'Est → Gare de Lyon","Aéroport d'Orly","Dia 5 · Navigo vale até 06/12 · bilhete infantil a confirmar"]
+];
+var LABELS=['Origem','Destino','Linha','Embarque','Desembarque','Observações'];
+$('#rtBody').innerHTML=ROUTES.map(function(r){return '<tr>'+r.map(function(c,i){return '<td data-l="'+LABELS[i]+'">'+c+'</td>'}).join('')+'</tr>'}).join('');
+
+/* ============ Orçamento ============ */
+var BKEY='paris2026_orcamento_v1';
+var BASE=[
+ {id:'hotel',label:'Hotel — ibis budget (4 noites)',amt:0,pay:'paid',cert:'conf',note:'Já pago. Informe o valor se quiser ver o custo total.',lock:1},
+ {id:'disney',label:'Ingressos Disney (2 dias)',amt:0,pay:'paid',cert:'conf',note:'Já pagos. Informe o valor se quiser.',lock:1},
+ {id:'navigo',label:'Navigo Semaine dos adultos (2 × € 32,40)',amt:64.8,pay:'todo',cert:'conf',note:'Tarifa 2026 confirmada na IDFM · compra ainda pendente.',lock:1},
+ {id:'kid',label:'Transporte da criança (a partir de 04/12)',amt:0,pay:'todo',cert:'tbc',note:'Grátis em 01–03/12. Em 04 e 05/12 bilhete reduzido: valor a confirmar.',lock:1},
+ {id:'food',label:'Alimentação (família)',amt:180,pay:'todo',cert:'est',note:'Estimativa inicial.',lock:1},
+ {id:'extras',label:'Extras e lembranças',amt:40,pay:'todo',cert:'est',note:'Estimativa inicial.',lock:1},
+ {id:'paris',label:'Atrações pagas em Paris (opcional)',amt:0,pay:'todo',cert:'tbc',note:'Ex.: subida na Torre Eiffel, carrossel. Valores não confirmados.',lock:1},
+ {id:'other',label:'Outros gastos',amt:0,pay:'todo',cert:'est',note:'Campo livre (o nome pode ser editado).',lock:0}
+];
+var rows=store.get(BKEY,null);
+if(!Array.isArray(rows)||!rows.length){rows=JSON.parse(JSON.stringify(BASE))}
+var fmt;
+try{fmt=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'EUR'})}catch(e){fmt={format:function(v){return '€ '+v.toFixed(2).replace('.',',')}}}
+function num(v){var n=parseFloat(v);return isFinite(n)&&n>0?n:0}
+function renderRows(){
+  $('#bRows').innerHTML=rows.map(function(r,i){
+    var name=r.lock?'<span class="nm">'+esc(r.label)+(r.note?'<span class="nt">'+esc(r.note)+'</span>':'')+'</span>':'<span><input type="text" data-i="'+i+'" data-f="label" value="'+esc(r.label)+'" aria-label="Nome do gasto"/>'+(r.note?'<span class="nt" style="display:block;font-size:.78rem;color:var(--muted);margin-top:2px">'+esc(r.note)+'</span>':'')+'</span>';
+    return '<div class="b-row">'+name+
+      '<div class="amt"><span>€</span><input type="number" inputmode="decimal" min="0" step="0.01" data-i="'+i+'" data-f="amt" value="'+(r.amt||'')+'" placeholder="0,00" aria-label="Valor em euros"/></div>'+
+      '<select data-i="'+i+'" data-f="pay" aria-label="Situação"><option value="paid"'+(r.pay==='paid'?' selected':'')+'>Já pago</option><option value="todo"'+(r.pay==='todo'?' selected':'')+'>A gastar</option></select>'+
+      '<select data-i="'+i+'" data-f="cert" aria-label="Certeza"><option value="conf"'+(r.cert==='conf'?' selected':'')+'>Confirmado</option><option value="est"'+(r.cert==='est'?' selected':'')+'>Estimativa</option><option value="tbc"'+(r.cert==='tbc'?' selected':'')+'>A confirmar</option></select>'+
+      (r.custom?'<button class="del" type="button" data-del="'+i+'" aria-label="Remover">✕</button>':'<span></span>')+'</div>';
+  }).join('');
+}
+function calc(){
+  var paid=0,todo=0,conf=0,est=0,pending=0;
+  rows.forEach(function(r){
+    var a=num(r.amt);
+    if(r.pay==='paid'){paid+=a}else{todo+=a;if(r.cert==='conf'){conf+=a}else{est+=a}}
+    if(r.cert==='tbc'&&r.pay==='todo'&&!a){pending++}
+  });
+  var tot=paid+todo;
+  $('#sPaid').textContent=fmt.format(paid);
+  $('#sTodo').textContent=fmt.format(todo);
+  $('#sConf').textContent=fmt.format(conf);
+  $('#sEst').textContent=fmt.format(est);
+  $('#sTotal').textContent=fmt.format(tot);
+  var p=tot?paid/tot*100:0,c=tot?conf/tot*100:0,e=tot?est/tot*100:0;
+  $('#bp').style.width=p+'%';$('#bc').style.width=c+'%';$('#be').style.width=e+'%';
+  $('#bWarn').textContent=pending?('⚠️ '+pending+' item(ns) ainda sem valor e marcados "a confirmar" — o total pode estar subestimado.'):'';
+  store.set(BKEY,rows);
+}
+$('#bRows').addEventListener('input',function(ev){
+  var t=ev.target,i=t.getAttribute('data-i'),f=t.getAttribute('data-f');
+  if(i===null||!f)return;
+  rows[i][f]=(f==='amt')?t.value:t.value;
+  calc();
+});
+$('#bRows').addEventListener('change',function(ev){
+  var t=ev.target,i=t.getAttribute('data-i'),f=t.getAttribute('data-f');
+  if(i===null||!f)return;
+  rows[i][f]=t.value;calc();
+});
+$('#bRows').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-del]');
+  if(!b)return;
+  rows.splice(parseInt(b.getAttribute('data-del'),10),1);
+  renderRows();calc();
+});
+$('#bAdd').addEventListener('click',function(){
+  rows.push({id:'c'+Date.now(),label:'Novo gasto',amt:0,pay:'todo',cert:'est',note:'',lock:0,custom:1});
+  renderRows();calc();
+  var inp=$$('#bRows input[data-f="label"]');if(inp.length){inp[inp.length-1].focus();inp[inp.length-1].select()}
+});
+$('#bReset').addEventListener('click',function(){
+  if(confirm('Restaurar o orçamento para os valores iniciais? Suas alterações serão perdidas.')){
+    rows=JSON.parse(JSON.stringify(BASE));renderRows();calc();
+  }
+});
+renderRows();calc();
+
+/* ============ Checklist ============ */
+var CKEY='paris2026_checklist_v1';
+var CHECK=[
+ ['📄','Documentos',['Passaportes e documentos de identidade','Cartões de embarque','Reserva do hotel','Ingressos Disney','Seguro de viagem','Cartões bancários']],
+ ['🚇','Transporte',['Aplicativo Île-de-France Mobilités','Conferir Navigo','Confirmar bilhetes infantis','Consultar horários e possíveis interrupções','Salvar endereços e rotas']],
+ ['🧳','Malas',['Casacos','Roupas de frio','Luvas','Gorros','Cachecóis','Calçados confortáveis','Roupas extras para a criança']],
+ ['🧒','Criança',['Carrinho','Capa de chuva','Lanches','Garrafa de água','Medicamentos habituais','Brinquedos pequenos','Itens de higiene']],
+ ['🔌','Eletrônicos',['Celulares','Carregadores','Power bank','Adaptadores']],
+ ['✅','Antes de sair',['Conferir previsão do tempo','Conferir horários dos voos','Conferir reservas','Separar documentos na mochila','Conferir todos os itens do hotel antes do check-out']]
+];
+var state=store.get(CKEY,{});
+if(!state||typeof state!=='object'){state={}}
+$('#checks').innerHTML=CHECK.map(function(c,ci){
+  return '<div class="ccard"><h3><span>'+c[0]+' '+esc(c[1])+'</span><small data-cc="'+ci+'"></small></h3>'+
+  c[2].map(function(it,ii){var id='c'+ci+'_'+ii;return '<label class="ck"><input type="checkbox" data-id="'+id+'"'+(state[id]?' checked':'')+'><span>'+esc(it)+'</span></label>'}).join('')+'</div>';
+}).join('');
+function updProgress(){
+  var total=0,done=0;
+  CHECK.forEach(function(c,ci){
+    var d=0;
+    c[2].forEach(function(it,ii){total++;if(state['c'+ci+'_'+ii]){done++;d++}});
+    var s=$('[data-cc="'+ci+'"]');if(s)s.textContent=d+'/'+c[2].length;
+  });
+  var pct=total?Math.round(done/total*100):0;
+  $('#pPct').textContent=pct+'%';
+  $('#pTxt').textContent='concluído · '+done+' de '+total+' itens';
+  $('#pBar').style.width=pct+'%';
+}
+$('#checks').addEventListener('change',function(ev){
+  var t=ev.target;if(!t.getAttribute('data-id'))return;
+  state[t.getAttribute('data-id')]=t.checked;
+  store.set(CKEY,state);updProgress();
+});
+$('#ckReset').addEventListener('click',function(){
+  if(confirm('Limpar todas as marcações do checklist?')){
+    state={};store.set(CKEY,state);
+    $$('#checks input').forEach(function(i){i.checked=false});updProgress();
+  }
+});
+updProgress();
+
+/* ============ Impressão ============ */
+var wasCollapsed=[];
+function beforePrint(){
+  wasCollapsed=$$('.day').map(function(d){return d.classList.contains('collapsed')});
+  $$('.day').forEach(function(d){d.classList.remove('collapsed')});
+  $('#prog').classList.add('print-ok');
+  $$('.ph img').forEach(function(i){i.loading='eager'});
+}
+function afterPrint(){
+  $$('.day').forEach(function(d,i){if(wasCollapsed[i]){d.classList.add('collapsed')}});
+  $('#prog').classList.remove('print-ok');
+}
+window.addEventListener('beforeprint',beforePrint);
+window.addEventListener('afterprint',afterPrint);
+$('#btnPrint').addEventListener('click',function(){window.print()});
+
+/* ============ Fotos ============ */
+initPh(document);
+})();
+</script>
+</body>
+</html>
